@@ -1,0 +1,14 @@
+{
+  "name": "dr-zeroday-backend",
+  "version": "1.0.0",
+  "description": "Express Backend for Dr.ZeroDay CVE Scanner",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "helmet": "^7.1.0"
+  }
+}

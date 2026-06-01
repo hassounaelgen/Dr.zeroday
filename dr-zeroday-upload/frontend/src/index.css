@@ -1,0 +1,149 @@
+:root {
+  /* Neon Glassmorphic Color System */
+  --bg-primary: #0a0b10;
+  --bg-secondary: rgba(18, 20, 32, 0.7);
+  --bg-surface: rgba(30, 34, 54, 0.4);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: rgba(0, 0, 0, 0.5);
+  
+  --accent-cyan: #00f0ff;
+  --accent-purple: #bd00ff;
+  --accent-blue: #0072ff;
+  --accent-gold: #ffd700;
+  
+  --text-primary: #f0f4f9;
+  --text-secondary: #9aa0a6;
+  --text-muted: #5f6368;
+  
+  /* Severity Colors */
+  --color-info: #00d2ff;
+  --color-low: #00e676;
+  --color-medium: #ffb300;
+  --color-high: #ff5722;
+  --color-critical: #d50000;
+  
+  /* Fonts */
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'Fira Code', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: radial-gradient(circle at 50% 0%, #151828 0%, var(--bg-primary) 70%);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: var(--bg-secondary);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 var(--glass-shadow);
+}
+
+.glass-card {
+  background: var(--bg-surface);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 240, 255, 0.3);
+  box-shadow: 0 4px 20px rgba(0, 240, 255, 0.15);
+}
+
+/* Glowing Neon Elements */
+.glow-cyan {
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+}
+.glow-purple {
+  text-shadow: 0 0 8px rgba(189, 0, 255, 0.6);
+}
+.glow-gold {
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+}
+
+.glow-btn-cyan {
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(0, 114, 255, 0.2));
+  border: 1px solid var(--accent-cyan);
+  color: var(--accent-cyan);
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+  transition: all 0.3s ease;
+}
+.glow-btn-cyan:hover:not(:disabled) {
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.4), rgba(0, 114, 255, 0.4));
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+  transform: scale(1.02);
+}
+
+.glow-btn-purple {
+  background: linear-gradient(135deg, rgba(189, 0, 255, 0.2), rgba(0, 72, 255, 0.2));
+  border: 1px solid var(--accent-purple);
+  color: var(--accent-purple);
+  box-shadow: 0 0 10px rgba(189, 0, 255, 0.2);
+  transition: all 0.3s ease;
+}
+.glow-btn-purple:hover:not(:disabled) {
+  background: linear-gradient(135deg, rgba(189, 0, 255, 0.4), rgba(0, 72, 255, 0.4));
+  box-shadow: 0 0 20px rgba(189, 0, 255, 0.5);
+  transform: scale(1.02);
+}
+
+/* Animations */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.pulsing-dot {
+  width: 10px;
+  height: 10px;
+  background-color: var(--color-low);
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 8px var(--color-low);
+}
+
+.pulsing-dot.active {
+  animation: pulse 1.5s infinite;
+}
+
+.pulsing-dot.error {
+  background-color: var(--color-critical);
+  box-shadow: 0 0 8px var(--color-critical);
+}
+
+.pulsing-dot.warning {
+  background-color: var(--color-medium);
+  box-shadow: 0 0 8px var(--color-medium);
+}
